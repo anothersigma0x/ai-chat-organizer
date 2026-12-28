@@ -11,7 +11,7 @@ const CHATGPT_HOSTS = new Set(['chatgpt.com', 'www.chatgpt.com']);
  * Extractor inicial de ChatGPT.
  *
  * Luis: los selectores del DOM cambian con frecuencia. Amplía `MESSAGE_SELECTORS`
- * y `extractTitle` en T-01 sin tocar el contrato `ConversationAdapter`.
+ * y `extractTitle` en T-04 sin tocar el contrato `ConversationAdapter`.
  */
 const MESSAGE_SELECTORS = [
   '[data-message-author-role]',
