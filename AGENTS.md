@@ -4,6 +4,97 @@ Este archivo es la fuente de verdad para Muse (IA de Meta) y para cualquier otro
 
 Si una instrucción de este archivo choca con un comentario del código, prevalece este archivo y el GitHub Issue oficial (`#1`–`#7`).
 
+## Repositorio exacto y cómo entrar
+
+Trabaja **solo** en este repositorio:
+
+| Dato | Valor |
+| --- | --- |
+| Repositorio | `https://github.com/anothersigma0x/ai-chat-organizer` |
+| Visibilidad | Privado |
+| Rama principal | `main` |
+| Issues | `https://github.com/anothersigma0x/ai-chat-organizer/issues` |
+| Clone HTTPS | `https://github.com/anothersigma0x/ai-chat-organizer.git` |
+| Clone SSH | `git@github.com:anothersigma0x/ai-chat-organizer.git` |
+
+No clones otro repo, no inventes un fork público y no trabajes sobre una copia sin `.git`.
+
+### Requisitos
+
+- Node.js LTS (22 o superior) y npm 10+
+- Git
+- Google Chrome o Chromium con Side Panel
+- Acceso de colaborador en GitHub, concedido por `@anothersigma0x`. Sin ese acceso el clone del repo privado falla.
+
+### Comandos exactos de entrada
+
+```bash
+git clone https://github.com/anothersigma0x/ai-chat-organizer.git
+# o, si usas SSH:
+# git clone git@github.com:anothersigma0x/ai-chat-organizer.git
+
+cd ai-chat-organizer
+npm ci
+git status
+npm test
+```
+
+Después:
+
+1. Abre la carpeta `ai-chat-organizer` en Muse Code (la raíz, donde están `AGENTS.md`, `package.json` y `.git`).
+2. Marca el workspace como **trusted**. Muse Code no carga este `AGENTS.md` hasta que confías en el checkout.
+3. No ejecutes `muse init` ni `muse init --force`: `--force` sobrescribiría este archivo.
+
+Comprueba que Muse cargó las reglas preguntando: `¿Qué instrucciones de proyecto has leído?` Debe citar `AGENTS.md`.
+
+La guía de sesión para Luis está en [`MUSE.md`](./MUSE.md). La plantilla de PR está en [`.github/pull_request_template.md`](./.github/pull_request_template.md).
+
+## Regla fija: Plan de 5 puntos (obligatorio)
+
+Antes de escribir o modificar **cualquier** código de un ticket o de un cambio, Muse (y cualquier desarrollador o agente) **debe** presentar un plan estructurado con estas **cinco secciones exactas** y **esperar la aprobación de Luis** antes de editar:
+
+1. **Contexto:** descripción clara de qué se quiere hacer, qué problema resuelve y a qué Issue/ticket corresponde.
+2. **Cambios a hacer:** lista concreta de archivos a crear, modificar o eliminar y resumen técnico de cada cambio.
+3. **Entornos a tocar:** qué entornos o superficies se ven afectados. Ejemplos: desarrollo local `wxt dev`, build Manifest V3 / Chrome Unpacked, almacenamiento local `IndexedDB` y posibles migraciones de esquema, CI GitHub Actions, Cloudflare Pages (landing/privacidad) si aplica, o Chrome Web Store.
+4. **Criterios de aceptación:** lista verificable de condiciones que deben cumplirse: checks automáticos `npm run typecheck`, `npm test`, `npm run build` y pruebas manuales concretas en Chrome / ChatGPT / Claude.
+5. **Plan de rollback:** pasos exactos para volver a la versión anterior de forma segura si algo falla. Ejemplos: `git revert <commit>`, vuelta atrás en rama/PR, respaldo y restauración JSON de IndexedDB si cambia el esquema de datos, o redeploy de la versión previa.
+
+Sin ese plan aprobado **no se toca código**, no se crea la rama de implementación y no se abre el PR.
+
+El mismo plan de 5 puntos se rellena otra vez en el cuerpo del PR, con la plantilla [`.github/pull_request_template.md`](./.github/pull_request_template.md).
+
+## Flujo de trabajo completo (de principio a fin)
+
+Sigue estos pasos en orden. Un ticket = una rama = un PR pequeño contra `main`.
+
+1. **Sincronizar `main`:**
+
+   ```bash
+   git checkout main && git pull origin main
+   ```
+
+2. **Revisar el Issue asignado** en `https://github.com/anothersigma0x/ai-chat-organizer/issues`. Tickets habituales: `#1`–`#7`, o el Issue que se defina sobre la marcha. Lee el objetivo y el criterio de aceptación.
+
+3. **Redactar y acordar el Plan de 5 puntos** (Contexto, Cambios a hacer, Entornos a tocar, Criterios de aceptación, Plan de rollback) **antes de tocar código**. Espera la aprobación de Luis.
+
+4. **Crear rama dedicada:** `feat/t-0X-descripcion` o `fix/...`. Ejemplo: `feat/t-04-chatgpt-adapter`.
+
+5. **Implementar** respetando la estructura de carpetas, la privacidad local-first y el diseño editorial light-first (cero neón / cero AI slop).
+
+6. **Validar localmente** y probar la extensión cargada en Chrome:
+
+   ```bash
+   npm run typecheck
+   npm test
+   npm run build
+   ```
+
+   Luego: `chrome://extensions` → Modo de desarrollador → **Cargar descomprimida** → carpeta `.output/chrome-mv3`. Prueba el flujo concreto del ticket en ChatGPT y/o Claude.
+
+7. **Abrir PR contra `main`** rellenando la plantilla de PR con los 5 apartados. Esperar CI en verde y la revisión de William.
+
+No mezcles dos tickets en el mismo PR.
+
 ## Contexto del proyecto
 
 **AI Chat Organizer** es una extensión de Chrome (Manifest V3) construida con **WXT** y **TypeScript** estricto. Es **100% local-first**: las conversaciones se guardan en `IndexedDB` dentro del perfil de Chrome. No hay backend, cuentas de usuario ni telemetría.
@@ -15,7 +106,7 @@ Organiza y exporta conversaciones de:
 
 El esqueleto ya está en `main`. Luis (desarrollo) completa los tickets **T-01 a T-07** (GitHub Issues `#1` a `#7`). El Issue `#8` (T-08, landing y ficha de tienda) queda fuera del alcance de desarrollo de la extensión salvo que se pida de forma explícita.
 
-Requisitos de entorno: Node.js 22+, npm 10+, Google Chrome o Chromium con Side Panel.
+Requisitos de entorno: Node.js LTS (22+), npm 10+, Git, Google Chrome o Chromium con Side Panel.
 
 ## Estructura exacta de carpetas y responsabilidades
 
@@ -23,7 +114,9 @@ Requisitos de entorno: Node.js 22+, npm 10+, Google Chrome o Chromium con Side P
 
 ```
 .
-├── .github/workflows/ci.yml
+├── .github/
+│   ├── pull_request_template.md
+│   └── workflows/ci.yml
 ├── .gitignore
 ├── AGENTS.md
 ├── MUSE.md
@@ -97,6 +190,7 @@ WXT genera `.wxt/` y el build escribe `.output/`. Esas carpetas están en `.giti
 | `lib/download.ts` | Descarga de archivos y apertura de la vista de impresión. |
 | `tests/` | Vitest. `tests/setup.ts` carga `fake-indexeddb`. |
 | `.github/workflows/ci.yml` | CI: `npm ci`, `npm run typecheck`, `npm test`, `npm run build`. |
+| `.github/pull_request_template.md` | Plantilla de PR con el Plan de 5 puntos y el checklist. |
 
 ### Reglas de colocación de código nuevo
 
@@ -196,9 +290,9 @@ Reglas:
 
 El CSS actual (`entrypoints/sidepanel/style.css`) todavía usa una paleta crema (`#f6f1e8`, `#1f4d3a`). Cualquier cambio de UI debe acercarla a los tokens de esta sección, no inventar una tercera paleta.
 
-## Flujo de trabajo por tickets (T-01 a T-07)
+## Tickets (T-01 a T-07)
 
-Fuente de verdad: los GitHub Issues. Un ticket = una rama = un PR pequeño contra `main`.
+Fuente de verdad: los GitHub Issues en `https://github.com/anothersigma0x/ai-chat-organizer/issues`.
 
 | Ticket | Issue | Título | Dónde trabajar |
 | --- | --- | --- | --- |
@@ -210,7 +304,7 @@ Fuente de verdad: los GitHub Issues. Un ticket = una rama = un PR pequeño contr
 | T-06 | `#6` | Exportadores Markdown (Obsidian), JSON y PDF | `lib/exporters/` |
 | T-07 | `#7` | Licencia Pro (Lemon Squeezy) + límites Free/Pro + build tienda | licencia local, límites, `npm run zip` |
 
-Nombres de rama: `feat/t-01-...`, `feat/t-02-...`, y así hasta `feat/t-07-...`. Ejemplo: `feat/t-04-chatgpt-adapter`.
+Nombres de rama: `feat/t-01-...`, `feat/t-02-...`, y así hasta `feat/t-07-...`. Ejemplo: `feat/t-04-chatgpt-adapter`. Correcciones: `fix/...`.
 
 Antes de abrir cualquier PR, ejecuta y deja en verde:
 
@@ -224,7 +318,7 @@ Scripts reales de `package.json` (no inventes otros):
 
 | Script | Comando real | Qué hace |
 | --- | --- | --- |
-| `npm run dev` | `wxt` | Desarrollo con recarga |
+| `npm run dev` | `wxt` | Desarrollo con recarga (`wxt dev`) |
 | `npm run build` | `wxt build` | Build MV3 en `.output/chrome-mv3` |
 | `npm run zip` | `wxt zip` | Empaqueta para distribución / tienda |
 | `npm run typecheck` | `wxt prepare && tsc --noEmit` | Tipos |
@@ -239,12 +333,14 @@ Nunca commitees:
 - secretos, API keys, `.env`, `.pem`
 - `node_modules/`, `.output/`, `.wxt/`, `dist/`, `*.zip`, `*.crx`, `coverage/`
 
-El PR describe el ticket, los archivos tocados y el resultado de los tres checks. No mezcles dos tickets en el mismo PR.
+El PR describe el ticket con el Plan de 5 puntos, los archivos tocados y el resultado de los tres checks. No mezcles dos tickets en el mismo PR.
 
 ## Qué no hacer
 
+- No escribas ni modifiques código antes de presentar el Plan de 5 puntos y recibir la aprobación de Luis.
 - No reescribas el esqueleto ni cambies WXT por otro bundler.
 - No introduzcas React, Vue u otro framework de UI salvo que un ticket lo pida.
 - No añadas un backend, una base remota ni un proxy.
 - No copies conversaciones de prueba reales de un usuario al repositorio.
 - No ejecutes `muse init --force`: sobrescribiría este `AGENTS.md`.
+- No trabajes en otro repositorio distinto de `anothersigma0x/ai-chat-organizer`.
