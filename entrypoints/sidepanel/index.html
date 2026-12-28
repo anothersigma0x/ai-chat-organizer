@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Chat Organizer</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <p class="eyebrow">100% local</p>
+          <h1>AI Chat Organizer</h1>
+        </div>
+        <p class="lede">Organiza y exporta chats de ChatGPT y Claude sin enviar datos a ningún servidor.</p>
+      </header>
+
+      <section class="toolbar">
+        <label class="search">
+          <span>Buscar</span>
+          <input id="search-input" type="search" placeholder="Título, mensaje, carpeta o etiqueta" />
+        </label>
+        <div class="actions">
+          <button id="save-chat" type="button">Guardar chat actual</button>
+          <button id="export-backup" type="button" class="secondary">Backup</button>
+          <label class="secondary file-button">
+            Restaurar
+            <input id="restore-backup" type="file" accept="application/json,.json" />
+          </label>
+        </div>
+      </section>
+
+      <section class="filters">
+        <div>
+          <div class="section-head">
+            <h2>Carpetas</h2>
+            <button id="add-folder" type="button" class="ghost">Nueva</button>
+          </div>
+          <ul id="folder-list" class="chip-list"></ul>
+        </div>
+        <div>
+          <div class="section-head">
+            <h2>Etiquetas</h2>
+            <button id="add-tag" type="button" class="ghost">Nueva</button>
+          </div>
+          <ul id="tag-list" class="chip-list"></ul>
+        </div>
+      </section>
+
+      <section class="library">
+        <div class="section-head">
+          <h2>Conversaciones</h2>
+          <span id="conversation-count" class="count">0</span>
+        </div>
+        <ul id="conversation-list" class="conversation-list"></ul>
+      </section>
+
+      <section id="detail" class="detail hidden">
+        <div class="section-head">
+          <h2 id="detail-title">Detalle</h2>
+          <button id="close-detail" type="button" class="ghost">Cerrar</button>
+        </div>
+        <p id="detail-meta" class="meta"></p>
+        <div class="detail-actions">
+          <button id="export-markdown" type="button" class="secondary">Markdown</button>
+          <button id="export-json" type="button" class="secondary">JSON</button>
+          <button id="export-print" type="button" class="secondary">Imprimir / PDF</button>
+          <button id="delete-conversation" type="button" class="danger">Eliminar</button>
+        </div>
+        <label class="field">
+          Carpeta
+          <select id="detail-folder"></select>
+        </label>
+        <fieldset class="field">
+          <legend>Etiquetas</legend>
+          <div id="detail-tags" class="chip-list"></div>
+        </fieldset>
+        <ol id="detail-messages" class="messages"></ol>
+      </section>
+
+      <p id="status" class="status" role="status"></p>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
