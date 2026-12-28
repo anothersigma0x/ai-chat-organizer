@@ -4,6 +4,8 @@ Extensión de Chrome (Manifest V3) **100% local** para organizar y exportar conv
 
 Este repositorio contiene el esqueleto inicial (WXT + TypeScript estricto) para que Luis pueda abordar los tickets **T-01 a T-07**.
 
+Las reglas para agentes de código (Muse, Cursor y otros) están en [`AGENTS.md`](./AGENTS.md).
+
 ## Requisitos
 
 - Node.js 22 o superior
@@ -94,19 +96,29 @@ No se piden `tabs`, `<all_urls>` ni permisos de cookies.
 - **JSON** (`lib/exporters/json.ts`): conversación completa.
 - **Impresión / PDF** (`lib/exporters/print.ts`): HTML limpio con estilos `@media print`. En Chrome: Imprimir → Guardar como PDF.
 
+## Trabajar con Muse (IA de Meta)
+
+Luis puede implementar los tickets con **Muse Code** (la IA de programación de Meta) usando las mismas reglas, carpetas y criterios de privacidad que el resto del equipo.
+
+1. Lee [`AGENTS.md`](./AGENTS.md): contexto, estructura, Manifest V3, diseño visual y flujo por tickets.
+2. Sigue [`MUSE.md`](./MUSE.md): cómo arrancar la sesión, prompt listo para pegar y checks previos al PR.
+3. En cada sesión, carga `AGENTS.md` y el GitHub Issue del ticket (`#1` a `#7`) **antes** de pedir código.
+
+No ejecutes `muse init --force`: sobrescribiría `AGENTS.md`.
+
 ## Tickets siguientes (T-01 … T-07)
 
-El esqueleto ya deja contratos y pruebas. Los extractores son deliberadamente iniciales: ChatGPT y Claude cambian el DOM a menudo. Esta tabla es el mapa de archivos para arrancar; ajusta el alcance si el ticket oficial dice otra cosa.
+El esqueleto ya deja contratos y pruebas. Los extractores son deliberadamente iniciales: ChatGPT y Claude cambian el DOM a menudo. La fuente de verdad de cada ticket es su GitHub Issue.
 
-| Ticket | Dónde trabajar | Punto de partida |
-| --- | --- | --- |
-| T-01 | `lib/adapters/chatgpt.ts` | Extracción de ChatGPT (título, turnos, IDs de GPT personalizados) |
-| T-02 | `lib/adapters/claude.ts` | Extracción de Claude (proyectos, artefactos, selectores estables) |
-| T-03 | `entrypoints/sidepanel/` + `lib/db/` | Carpetas, etiquetas y organización en el panel |
-| T-04 | `lib/search.ts` + panel | Búsqueda y filtros |
-| T-05 | `lib/exporters/markdown.ts` | Markdown / Obsidian |
-| T-06 | `lib/db/backup.ts` | Backup y restore |
-| T-07 | `lib/exporters/print.ts` | Vista de impresión / PDF |
+| Ticket | Issue | Dónde trabajar | Objetivo |
+| --- | --- | --- | --- |
+| T-01 | `#1` | `wxt.config.ts`, `entrypoints/` | Skeleton WXT + Manifest V3 + panel lateral base |
+| T-02 | `#2` | `lib/db/`, `lib/types.ts` | Modelo IndexedDB + backup y restore JSON |
+| T-03 | `#3` | `lib/search.ts`, `lib/db/`, panel | Búsqueda local + carpetas y etiquetas |
+| T-04 | `#4` | `lib/adapters/chatgpt.ts` | Adaptador ChatGPT + importador oficial |
+| T-05 | `#5` | `lib/adapters/claude.ts` | Adaptador Claude + importador oficial |
+| T-06 | `#6` | `lib/exporters/` | Markdown (Obsidian), JSON y PDF |
+| T-07 | `#7` | licencia + `npm run zip` | Lemon Squeezy, límites Free/Pro y build de tienda |
 
 ## Privacidad
 

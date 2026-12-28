@@ -11,7 +11,7 @@ const CLAUDE_HOSTS = new Set(['claude.ai', 'www.claude.ai']);
  * Extractor inicial de Claude.
  *
  * Luis: Claude ofusca clases CSS. Prioriza `data-testid` y atributos estables,
- * y amplía los fallbacks en T-02 sin cambiar `ConversationAdapter`.
+ * y amplía los fallbacks en T-05 sin cambiar `ConversationAdapter`.
  */
 const USER_SELECTORS = [
   '[data-testid="user-message"]',
