@@ -1,0 +1,12 @@
+node_modules/
+.output/
+.wxt/
+dist/
+stats.html
+*.zip
+*.crx
+*.pem
+.DS_Store
+coverage/
+.env
+.env.*

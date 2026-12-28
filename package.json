@@ -1,0 +1,28 @@
+{
+  "name": "ai-chat-organizer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Extensión de Chrome 100% local para organizar y exportar conversaciones de ChatGPT y Claude",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "postinstall": "wxt prepare",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anothersigma0x/ai-chat-organizer.git"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  }
+}
