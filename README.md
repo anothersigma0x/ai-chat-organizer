@@ -100,9 +100,12 @@ No se piden `tabs`, `<all_urls>` ni permisos de cookies.
 
 Luis puede implementar los tickets con **Muse Code** (la IA de programación de Meta) usando las mismas reglas, carpetas y criterios de privacidad que el resto del equipo.
 
-1. Lee [`AGENTS.md`](./AGENTS.md): contexto, estructura, Manifest V3, diseño visual y flujo por tickets.
-2. Sigue [`MUSE.md`](./MUSE.md): cómo arrancar la sesión, prompt listo para pegar y checks previos al PR.
-3. En cada sesión, carga `AGENTS.md` y el GitHub Issue del ticket (`#1` a `#7`) **antes** de pedir código.
+El repositorio es [`anothersigma0x/ai-chat-organizer`](https://github.com/anothersigma0x/ai-chat-organizer) (privado, rama `main`). Los Issues están en [`/issues`](https://github.com/anothersigma0x/ai-chat-organizer/issues).
+
+1. Lee [`AGENTS.md`](./AGENTS.md): repo exacto, cómo entrar, Plan de 5 puntos obligatorio, estructura, Manifest V3, diseño visual y flujo por tickets.
+2. Sigue [`MUSE.md`](./MUSE.md): clone, `npm ci`, workspace trusted, flujo de principio a fin y prompt listo para pegar.
+3. Antes de escribir código, Muse (o cualquier agente) debe presentar el **Plan de 5 puntos** — Contexto, Cambios a hacer, Entornos a tocar, Criterios de aceptación y Plan de rollback — y esperar la aprobación de Luis.
+4. El PR contra `main` se rellena con [`.github/pull_request_template.md`](./.github/pull_request_template.md).
 
 No ejecutes `muse init --force`: sobrescribiría `AGENTS.md`.
 
