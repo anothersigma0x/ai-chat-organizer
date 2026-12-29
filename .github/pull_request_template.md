@@ -42,6 +42,18 @@
 2. Si cambió el esquema de IndexedDB: restaurar el backup JSON previo de la biblioteca.
 3. Si hubo deploy (Pages o tienda): redeploy de la versión previa.
 
+## Autorización (obligatoria — modelo A)
+
+<!-- Ningún PR entra a main sin la autorización de William y de Luis.
+     El autor no puede aprobar su propio PR en GitHub: el no-autor da el
+     Approve formal y el otro registra aquí su autorización explícita.
+     Nadie marca el checkbox de otro. Muse nunca mergea ni hace push a main. -->
+
+- [ ] William (`@anothersigma0x`) autoriza este PR
+- [ ] Luis (`@DrakzuGM`) autoriza este PR
+- [ ] Approve formal del no-autor en GitHub (PR de Muse/William → Luis; PR de Luis → William)
+- [ ] Review solicitado a `@anothersigma0x` y a `@DrakzuGM`
+
 ## Checklist
 
 - [ ] `npm run typecheck` en verde
@@ -49,3 +61,4 @@
 - [ ] `npm run build` en verde
 - [ ] Privacidad y permisos mínimos (local-first, sin hosts ni permisos de más)
 - [ ] Diseño editorial light-first, sin neón ni AI slop
+- [ ] Sin merge hasta tener las dos autorizaciones (William + Luis) y CI en verde

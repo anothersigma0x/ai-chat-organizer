@@ -51,7 +51,7 @@ La guía de sesión para Luis está en [`MUSE.md`](./MUSE.md). La plantilla de P
 
 ## Regla fija: Plan de 5 puntos (obligatorio)
 
-Antes de escribir o modificar **cualquier** código de un ticket o de un cambio, Muse (y cualquier desarrollador o agente) **debe** presentar un plan estructurado con estas **cinco secciones exactas** y **esperar la aprobación de Luis** antes de editar:
+Antes de escribir o modificar **cualquier** código de un ticket o de un cambio, Muse (y cualquier desarrollador o agente) **debe** presentar un plan estructurado con estas **cinco secciones exactas** y **esperar la aprobación de William y de Luis** antes de editar:
 
 1. **Contexto:** descripción clara de qué se quiere hacer, qué problema resuelve y a qué Issue/ticket corresponde.
 2. **Cambios a hacer:** lista concreta de archivos a crear, modificar o eliminar y resumen técnico de cada cambio.
@@ -62,6 +62,22 @@ Antes de escribir o modificar **cualquier** código de un ticket o de un cambio,
 Sin ese plan aprobado **no se toca código**, no se crea la rama de implementación y no se abre el PR.
 
 El mismo plan de 5 puntos se rellena otra vez en el cuerpo del PR, con la plantilla [`.github/pull_request_template.md`](./.github/pull_request_template.md).
+
+## Autorización de MR/PR (modelo A, obligatorio)
+
+Muse es el desarrollador principal de este proyecto. Los únicos autorizadores son William (`@anothersigma0x`) y Luis (`@DrakzuGM`). Ningún MR/PR entra a `main` sin la autorización de los dos.
+
+Modelo A (aprobado por William el 2026-12-29), porque en GitHub el autor no puede aprobar su propio PR y Muse actúa bajo la cuenta de William:
+
+1. Muse prepara el cambio en una rama dedicada y abre el PR contra `main` rellenando `.github/pull_request_template.md` con el Plan de 5 puntos. Muse nunca hace push directo a `main` y nunca mergea.
+2. El PR solicita review a `@anothersigma0x` y a `@DrakzuGM` (ambos, siempre).
+3. El no-autor da el **Approve formal** en GitHub: si el PR lo abre Muse/William, aprueba Luis; si lo abre Luis, aprueba William.
+4. El otro autorizador deja su autorización explícita registrada en el PR (checkbox de la plantilla marcado por él o comentario de autorización). Marcar el checkbox de otro no vale.
+5. Sin las dos autorizaciones y sin CI en verde, el PR no se mergea, aunque GitHub lo permita técnicamente.
+
+`.github/CODEOWNERS` declara a William y Luis como owners de todo el repo. Para que la barrera sea automática, `main` debe tener activa la protección de rama: PR obligatorio, al menos 1 aprobación, review de code owners obligatorio, aprobaciones caducadas al subir commits nuevos, check de CI obligatorio, conversaciones resueltas, sin force-push ni borrado de rama. Mientras esa protección no conste activa, la regla 5 sigue siendo obligatoria de forma manual.
+
+Cómo avisa cada Muse a su dueño (William y Luis) cuando un PR espera autorización, y el setup de cada uno, está en [`docs/notificaciones-pr-muse.md`](./docs/notificaciones-pr-muse.md).
 
 ## Flujo de trabajo completo (de principio a fin)
 
@@ -75,7 +91,7 @@ Sigue estos pasos en orden. Un ticket = una rama = un PR pequeño contra `main`.
 
 2. **Revisar el Issue asignado** en `https://github.com/anothersigma0x/ai-chat-organizer/issues`. Tickets habituales: `#1`–`#7`, o el Issue que se defina sobre la marcha. Lee el objetivo y el criterio de aceptación.
 
-3. **Redactar y acordar el Plan de 5 puntos** (Contexto, Cambios a hacer, Entornos a tocar, Criterios de aceptación, Plan de rollback) **antes de tocar código**. Espera la aprobación de Luis.
+3. **Redactar y acordar el Plan de 5 puntos** (Contexto, Cambios a hacer, Entornos a tocar, Criterios de aceptación, Plan de rollback) **antes de tocar código**. Espera la aprobación de William y de Luis.
 
 4. **Crear rama dedicada:** `feat/t-0X-descripcion` o `fix/...`. Ejemplo: `feat/t-04-chatgpt-adapter`.
 
@@ -91,7 +107,7 @@ Sigue estos pasos en orden. Un ticket = una rama = un PR pequeño contra `main`.
 
    Luego: `chrome://extensions` → Modo de desarrollador → **Cargar descomprimida** → carpeta `.output/chrome-mv3`. Prueba el flujo concreto del ticket en ChatGPT y/o Claude.
 
-7. **Abrir PR contra `main`** rellenando la plantilla de PR con los 5 apartados. Esperar CI en verde y la revisión de William.
+7. **Abrir PR contra `main`** rellenando la plantilla de PR con los 5 apartados. Esperar CI en verde y la autorización de William y de Luis (modelo A, ver abajo). No mergear sin las dos.
 
 No mezcles dos tickets en el mismo PR.
 
@@ -104,7 +120,7 @@ Organiza y exporta conversaciones de:
 - ChatGPT: `https://chatgpt.com/*`
 - Claude: `https://claude.ai/*`
 
-El esqueleto ya está en `main`. Luis (desarrollo) completa los tickets **T-01 a T-07** (GitHub Issues `#1` a `#7`). El Issue `#8` (T-08, landing y ficha de tienda) queda fuera del alcance de desarrollo de la extensión salvo que se pida de forma explícita.
+El esqueleto ya está en `main`. Muse (desarrollo principal) completa los tickets **T-01 a T-07** (GitHub Issues `#1` a `#7`). El Issue `#8` (T-08, landing y ficha de tienda) queda fuera del alcance de desarrollo de la extensión salvo que se pida de forma explícita.
 
 Requisitos de entorno: Node.js LTS (22+), npm 10+, Git, Google Chrome o Chromium con Side Panel.
 
@@ -337,7 +353,7 @@ El PR describe el ticket con el Plan de 5 puntos, los archivos tocados y el resu
 
 ## Qué no hacer
 
-- No escribas ni modifiques código antes de presentar el Plan de 5 puntos y recibir la aprobación de Luis.
+- No escribas ni modifiques código antes de presentar el Plan de 5 puntos y recibir la aprobación de William y de Luis.
 - No reescribas el esqueleto ni cambies WXT por otro bundler.
 - No introduzcas React, Vue u otro framework de UI salvo que un ticket lo pida.
 - No añadas un backend, una base remota ni un proxy.

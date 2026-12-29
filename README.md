@@ -104,8 +104,8 @@ El repositorio es [`anothersigma0x/ai-chat-organizer`](https://github.com/anothe
 
 1. Lee [`AGENTS.md`](./AGENTS.md): repo exacto, cómo entrar, Plan de 5 puntos obligatorio, estructura, Manifest V3, diseño visual y flujo por tickets.
 2. Sigue [`MUSE.md`](./MUSE.md): clone, `npm ci`, workspace trusted, flujo de principio a fin y prompt listo para pegar.
-3. Antes de escribir código, Muse (o cualquier agente) debe presentar el **Plan de 5 puntos** — Contexto, Cambios a hacer, Entornos a tocar, Criterios de aceptación y Plan de rollback — y esperar la aprobación de Luis.
-4. El PR contra `main` se rellena con [`.github/pull_request_template.md`](./.github/pull_request_template.md).
+3. Antes de escribir código, Muse (o cualquier agente) debe presentar el **Plan de 5 puntos** — Contexto, Cambios a hacer, Entornos a tocar, Criterios de aceptación y Plan de rollback — y esperar la aprobación de William y de Luis.
+4. El PR contra `main` se rellena con [`.github/pull_request_template.md`](./.github/pull_request_template.md), solicita review a `@anothersigma0x` y `@DrakzuGM`, y no se mergea sin la autorización de William y de Luis (modelo A: Approve formal del no-autor + autorización registrada del otro; detalle en [`AGENTS.md`](./AGENTS.md)). Muse, desarrollador principal, nunca hace push directo a `main` ni mergea.
 
 No ejecutes `muse init --force`: sobrescribiría `AGENTS.md`.
 

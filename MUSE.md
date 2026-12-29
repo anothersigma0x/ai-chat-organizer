@@ -62,7 +62,7 @@ Sigue estos pasos en cada ticket. Un ticket = una rama = un PR pequeño contra `
 
 2. **Revisar el Issue asignado** en `https://github.com/anothersigma0x/ai-chat-organizer/issues`. Tickets habituales: `#1`–`#7`, o el Issue que se defina sobre la marcha.
 
-3. **Redactar y acordar el Plan de 5 puntos** antes de tocar código. Muse presenta las cinco secciones y **espera la aprobación de Luis**:
+3. **Redactar y acordar el Plan de 5 puntos** antes de tocar código. Muse presenta las cinco secciones y **espera la aprobación de William y de Luis**:
 
    1. **Contexto:** qué se quiere hacer, qué problema resuelve y a qué Issue/ticket corresponde.
    2. **Cambios a hacer:** archivos a crear, modificar o eliminar y resumen técnico de cada cambio.
@@ -84,7 +84,18 @@ Sigue estos pasos en cada ticket. Un ticket = una rama = un PR pequeño contra `
 
    Luego: `chrome://extensions` → Modo de desarrollador → **Cargar descomprimida** (`Load unpacked`) → carpeta `.output/chrome-mv3`.
 
-7. **Abrir PR contra `main`** rellenando [`.github/pull_request_template.md`](./.github/pull_request_template.md) con los 5 apartados. Esperar CI en verde y la revisión de William.
+7. **Abrir PR contra `main`** rellenando [`.github/pull_request_template.md`](./.github/pull_request_template.md) con los 5 apartados. Esperar CI en verde y la autorización de William y de Luis (modelo A, ver abajo). No mergear sin las dos.
+
+## Autorización de MR/PR (modelo A, obligatorio)
+
+Muse es el desarrollador principal. Los únicos autorizadores son William (`@anothersigma0x`) y Luis (`@DrakzuGM`): ningún PR entra a `main` sin la autorización de los dos.
+
+1. Muse trabaja en rama dedicada, abre el PR contra `main` con `.github/pull_request_template.md` rellena (Plan de 5 puntos) y solicita review a `@anothersigma0x` y `@DrakzuGM`. Muse nunca hace push directo a `main` y nunca mergea.
+2. El no-autor da el Approve formal en GitHub (el autor no puede aprobar su propio PR): PR de Muse/William → aprueba Luis; PR de Luis → aprueba William.
+3. El otro autorizador registra su autorización explícita en el PR (su checkbox de la plantilla o un comentario). Nadie marca el checkbox de otro.
+4. Sin las dos autorizaciones y CI en verde, no se mergea.
+
+Detalle completo y protección de rama requerida en [`AGENTS.md`](./AGENTS.md). Avisos de PR por WhatsApp 1:1 de cada Muse a su dueño y setup de Luis en [`docs/notificaciones-pr-muse.md`](./docs/notificaciones-pr-muse.md).
 
 Tickets e Issues:
 
@@ -125,7 +136,7 @@ Primero sincroniza main (git checkout main && git pull origin main) y presenta e
 4. Criterios de aceptación: npm run typecheck, npm test, npm run build y pruebas manuales concretas en Chrome / ChatGPT / Claude.
 5. Plan de rollback: git revert <commit>, vuelta atrás en rama/PR, respaldo y restauración JSON de IndexedDB si cambia el esquema de datos, o redeploy de la versión previa.
 
-Espera la aprobación de Luis. Solo después de esa aprobación crea la rama feat/t-0N-descripcion-corta (o fix/...) desde main e implementa.
+Espera la aprobación de William y de Luis. Solo después de esa aprobación crea la rama feat/t-0N-descripcion-corta (o fix/...) desde main e implementa.
 
 Trabaja solo ese ticket. Respeta la estructura de carpetas: UI en entrypoints/sidepanel/, persistencia solo en lib/db/, un adaptador por plataforma en lib/adapters/, exportadores en lib/exporters/. No vuelques lógica en los componentes de UI.
 
@@ -133,7 +144,7 @@ Privacidad: Manifest V3 con permisos mínimos (storage, sidePanel, hosts https:/
 
 UI: tema claro editorial según AGENTS.md (#FAFAF9 / #FFFFFF, tinta #18181B / #52525B, borde #E4E4E7, acento #14532D). Cero neón, cero AI slop: sin degradados neón, glows, glassmorphism ni emojis decorativos.
 
-Cuando termines, ejecuta npm run typecheck, npm test y npm run build. Carga la extensión en Chrome (chrome://extensions → Load unpacked → .output/chrome-mv3) y prueba el flujo del ticket. No commitees secretos ni .output/. Abre el PR contra main rellenando .github/pull_request_template.md con los 5 apartados. Resume qué cambió y el resultado de esos tres comandos.
+Cuando termines, ejecuta npm run typecheck, npm test y npm run build. Carga la extensión en Chrome (chrome://extensions → Load unpacked → .output/chrome-mv3) y prueba el flujo del ticket. No commitees secretos ni .output/. Abre el PR contra main rellenando .github/pull_request_template.md con los 5 apartados, solicita review a @anothersigma0x y @DrakzuGM, y no mergees: el merge exige la autorización de William y de Luis (modelo A en AGENTS.md). Resume qué cambió y el resultado de esos tres comandos.
 ```
 
 Ejemplo para el adaptador de ChatGPT: Issue `#4`, ticket `T-04`, rama `feat/t-04-chatgpt-adapter`.
@@ -154,7 +165,7 @@ Para el paquete de Chrome Web Store (T-07): `npm run zip`.
 
 ## Si Muse se desvía
 
-- Si empieza a escribir código sin el Plan de 5 puntos aprobado por Luis, detén la sesión y vuelve a pegar el prompt.
+- Si empieza a escribir código sin el Plan de 5 puntos aprobado por William y Luis, detén la sesión y vuelve a pegar el prompt.
 - Si propone otro bundler, un backend o permisos amplios, detén la sesión y vuelve a pegar el prompt.
 - Si ignora `AGENTS.md`, confirma que el workspace está trusted y que Muse se abrió en la raíz del repo.
 - Si clona o edita otro repositorio, detén la sesión: el único repo válido es `anothersigma0x/ai-chat-organizer`.
