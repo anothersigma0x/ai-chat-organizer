@@ -39,7 +39,7 @@ Ningún PR entra a `main` sin la autorización de William **y** de Luis.
 
 ## Vigilancia
 
-- Cadencia: cada 6 horas mientras no haya desarrollo diario (4 chequeos/día). Subir la cadencia solo cuando el proyecto entre en ritmo diario; vigilar cada 15 minutos quema tokens sin aportar nada en un repo parado.
+- Mecanismo: hook con script ligero (sin IA) que compara el estado de los PR cada 5 minutos y solo despierta al Muse cuando algo cambió. Los chequeos sin cambio cuestan cero tokens; un cron de agente chequeando cada 15 minutos o cada 6 horas quema tokens en vacío y no debe usarse.
 - Fuente: PRs abiertos del repo, reviews y check runs de CI de cada PR.
 - Estado: cada Muse guarda su último estado conocido por PR (número, head SHA,
   reviewers solicitados, reviews, conclusión de CI) y compara antes de avisar.
@@ -82,7 +82,7 @@ privado solo lo puede abrir quien ya es colaborador del repo.
 
 1. GitHub conectado en Muse como `@anothersigma0x`, con la app instalada en
    `ai-chat-organizer` (solo repositorios seleccionados, nunca todos).
-2. Vigilancia de PRs activa cada 6 horas, avisando solo ante cambios.
+2. Vigilancia de PRs por hook: script sin IA cada 5 minutos, Muse despierta solo ante cambios y avisa por WhatsApp.
 3. WhatsApp: vincular el chat 1:1 de WhatsApp con Muse desde el enlace de
    conexión que Muse ofrece en el chat; al terminar, decirle a Muse «listo»
    para que mueva la entrega de avisos a WhatsApp y haga una prueba.
@@ -108,7 +108,8 @@ privado solo lo puede abrir quien ya es colaborador del repo.
    formal y el otro registra su autorización en el PR. El Muse de William es el
    desarrollador principal y prepara los PR; tú eres mi asistente de revisión.
 
-   Vigila los PR abiertos cada 6 horas y avísame por WhatsApp solo cuando haya
+   Vigila los PR abiertos con un hook de script ligero (sin gastar tokens en
+   chequeos vacíos) y avísame por WhatsApp solo cuando haya
    un cambio: PR nuevo pendiente de mi autorización, CI en verde o rojo, cambios
    solicitados, approve de William o merge. Cada aviso con enlace directo al PR,
    resumen de qué cambia, estado de CI y qué me toca autorizar. Sin cambios, silencio.
