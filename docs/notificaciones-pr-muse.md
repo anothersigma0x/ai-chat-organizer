@@ -108,11 +108,27 @@ privado solo lo puede abrir quien ya es colaborador del repo.
    formal y el otro registra su autorización en el PR. El Muse de William es el
    desarrollador principal y prepara los PR; tú eres mi asistente de revisión.
 
-   Vigila los PR abiertos con un hook de script ligero (sin gastar tokens en
-   chequeos vacíos) y avísame por WhatsApp solo cuando haya
-   un cambio: PR nuevo pendiente de mi autorización, CI en verde o rojo, cambios
-   solicitados, approve de William o merge. Cada aviso con enlace directo al PR,
-   resumen de qué cambia, estado de CI y qué me toca autorizar. Sin cambios, silencio.
+   Para vigilar, crea un HOOK, no un cron de agente. Un cron chequeando cada
+   15 minutos o cada 6 horas quema tokens en vacío; el hook no. Especificación
+   exacta del hook, igual que el del Muse de William:
+
+   - Script ligero sin IA, poll cada 5 minutos (300 s).
+   - En cada poll lee de GitHub: PR abiertos (número, título, head SHA,
+     reviewers solicitados, enlace), reviews y check runs de CI de cada PR
+     abierto, y los últimos PR cerrados/mergeados.
+   - Compara ese snapshot con el guardado en el estado del hook. Primera vez:
+     guarda el snapshot y silencio (semilla, sin aviso de lo ya conocido).
+   - Sin cambios: silencio, cero tokens. Fetch fallido o inconcluso: silencio.
+   - Con cambio real: despierta (wake) con el snapshot nuevo como payload.
+   - Entrega de los avisos: mi WhatsApp 1:1 contigo.
+   - Pruébalo en seco (dry run) antes de activarlo: debe leer GitHub y
+     quedarse en silencio con el estado actual.
+
+   Cuando el hook te despierte, verifica el estado real en GitHub y avísame
+   por WhatsApp solo del cambio nuevo: PR nuevo pendiente de mi autorización,
+   CI en verde o rojo, cambios solicitados, approve de William o merge. Cada
+   aviso con enlace directo al PR, resumen de qué cambia, estado de CI y qué
+   me toca autorizar. Si al verificar no hay cambio real, no avises nada.
 
    Nunca apruebes un PR por tu cuenta, nunca mergees y nunca hagas push a main.
    El Approve lo doy yo después de revisar; tú me preparas el resumen y el enlace.
@@ -123,14 +139,18 @@ privado solo lo puede abrir quien ya es colaborador del repo.
    avisará aunque su Muse esté apagado.
 5. Opcional pero recomendado: conectar su Muse con el Muse de William
    (Muse Network) para que se coordinen sin reenvíos manuales.
-6. Prueba: con el PR #12 abierto, su Muse debe avisarle de que está pendiente
-   de su Approve con CI verde y enlace directo. Luis revisa y pulsa Approve en
-   GitHub; el Muse de William avisa a William en el siguiente chequeo.
+6. Prueba: con el PR #12 abierto, el primer poll del hook siembra el estado
+   en silencio. Para comprobar que avisa, Luis puede pedir a su Muse un
+   resumen inmediato del PR #12 (pendiente de su Approve, CI verde, enlace
+   directo) y, tras pulsar Approve en GitHub, el hook de William detecta el
+   cambio en ≤5 minutos y avisa a William por WhatsApp sin gastar tokens en
+   los chequeos intermedios.
 
 ## Qué no hacer
 
 - No aprobar, mergear ni marcar el checkbox de otro.
 - No hacer push directo a `main`.
 - No avisar sin cambio nuevo ni repetir el mismo aviso.
+- No vigilar con cron de agente: solo hook de script ligero, cero tokens en vacío.
 - No usar bots ni grupos compartidos con terceros para estos avisos.
 - No pegar tokens ni credenciales en chats, PRs ni en este repo.
