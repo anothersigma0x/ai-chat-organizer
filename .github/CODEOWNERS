@@ -1,0 +1,5 @@
+# AI Chat Organizer — owners y autorizadores de todo el repo.
+# Ningún PR entra a main sin la autorización de William y de Luis (modelo A,
+# ver AGENTS.md). CODEOWNERS solo bloquea el merge si la protección de rama
+# de main exige review de code owners.
+* @anothersigma0x @DrakzuGM
