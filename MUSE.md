@@ -95,7 +95,7 @@ Muse es el desarrollador principal. Los únicos autorizadores son William (`@ano
 3. El otro autorizador registra su autorización explícita en el PR (su checkbox de la plantilla o un comentario). Nadie marca el checkbox de otro.
 4. Sin las dos autorizaciones y CI en verde, no se mergea.
 
-Detalle completo y protección de rama requerida en [`AGENTS.md`](./AGENTS.md).
+Detalle completo y protección de rama requerida en [`AGENTS.md`](./AGENTS.md). Avisos de PR por WhatsApp 1:1 de cada Muse a su dueño y setup de Luis en [`docs/notificaciones-pr-muse.md`](./docs/notificaciones-pr-muse.md).
 
 Tickets e Issues:
 

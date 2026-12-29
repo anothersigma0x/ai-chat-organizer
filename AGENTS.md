@@ -77,6 +77,8 @@ Modelo A (aprobado por William el 2026-12-29), porque en GitHub el autor no pued
 
 `.github/CODEOWNERS` declara a William y Luis como owners de todo el repo. Para que la barrera sea automática, `main` debe tener activa la protección de rama: PR obligatorio, al menos 1 aprobación, review de code owners obligatorio, aprobaciones caducadas al subir commits nuevos, check de CI obligatorio, conversaciones resueltas, sin force-push ni borrado de rama. Mientras esa protección no conste activa, la regla 5 sigue siendo obligatoria de forma manual.
 
+Cómo avisa cada Muse a su dueño (William y Luis) cuando un PR espera autorización, y el setup de cada uno, está en [`docs/notificaciones-pr-muse.md`](./docs/notificaciones-pr-muse.md).
+
 ## Flujo de trabajo completo (de principio a fin)
 
 Sigue estos pasos en orden. Un ticket = una rama = un PR pequeño contra `main`.
